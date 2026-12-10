@@ -1,500 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dashboard | COREBOUND</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Kaushan+Script&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Admin Dashboard | COREBOUND</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --yellow: #f9dc4e;
-    --sky: #e9fbff;
-    --active: #0aa0e8;
-    --blue: #0b5a8a;
-    --ink: #17202b;
-    --muted: #5d6879;
-    --gold: #e3c04d;
-    --green: #2f7d32;
-    --line: #d9dde5;
-    /* status colours (also used by the donut chart) */
-    --c-pending: #bf9b30;
-    --c-progress: #0d68a8;
-    --c-resolved: #1f9d55;
-    --c-closed: #8c93a1;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; font-family: "Outfit", system-ui, "Segoe UI", sans-serif;
-    color: var(--ink); background: var(--sky);
-  }
-  a { color: inherit; text-decoration: none; }
-  :focus-visible { outline: 3px solid var(--active); outline-offset: 2px; }
-  svg { display: block; }
-  [hidden] { display: none !important; }
+:root{--navy:#102a43;--blue:#0b5a8a;--sky:#e9fbff;--yellow:#f9dc4e;--ink:#17202b;--muted:#627184;--line:#dce3eb;--white:#fff;--green:#18794e;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font-family:Outfit,system-ui,sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button,.btn{cursor:pointer}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 28px;background:var(--yellow);border-bottom:1px solid #dfc43f}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:800}.brand h1{font-size:1.25rem;margin:0}.brand p{margin:2px 0 0;color:#43546a;font-size:.82rem}.top-actions{display:flex;align-items:center;gap:12px}.pill{border-radius:999px;padding:8px 12px;background:#fff;border:1px solid #e1d17b;font-size:.85rem}.logout{font-weight:600;color:#762b2b}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 75px)}aside{background:var(--navy);color:#fff;padding:24px 14px}.side-label{text-transform:uppercase;letter-spacing:.12em;font-size:.7rem;color:#a8bdcf;padding:0 12px;margin:10px 0}.nav{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;margin:5px 0;color:#e5eff7}.nav.active,.nav:hover{background:#244a66;color:#fff}.nav .dot{width:8px;height:8px;border-radius:50%;background:var(--yellow)}main{padding:28px;min-width:0}.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}.welcome h2{margin:0;font-size:1.7rem}.welcome p{margin:6px 0;color:var(--muted)}.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);font-weight:700}
+.flash{padding:11px 14px;border-radius:10px;margin-bottom:14px}.flash.error{background:#ffebe9;color:#912018}.flash.success{background:#e7f7ef;color:#17633e}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 12px #17324d08}.stat{padding:18px}.stat span{color:var(--muted);font-size:.86rem}.stat strong{display:block;font-size:1.8rem;margin-top:8px}.panel{padding:20px;margin-bottom:22px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel h3{margin:0;font-size:1.12rem}.muted{color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:.82rem;font-weight:600;color:#405064}.field input,.field select,.field textarea,.filters input,.filters select{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:10px 11px;background:#fff;min-width:0}.filters input{width:min(280px,100%)}.filters select{width:auto}.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:600;display:inline-flex;justify-content:center;align-items:center;gap:6px}.btn:hover{filter:brightness(.94)}.btn.secondary{background:#edf3f8;color:#24384c;border:1px solid #d7e0e9}.btn.small{padding:7px 10px;font-size:.82rem}.btn.danger{background:#fff0ee;color:#a1261d;border:1px solid #f0c5c0}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.88rem;white-space:nowrap}th{text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:#68778a;background:#f8fafc}th,td{padding:12px 10px;border-bottom:1px solid #edf0f4}tbody tr:hover{background:#fbfdff}.user-name{font-weight:600}.user-sub{font-size:.78rem;color:var(--muted);margin-top:3px}.role,.status{display:inline-block;padding:5px 8px;border-radius:999px;font-size:.74rem;font-weight:600;background:#edf4fa;color:#31526c}.role.admin{background:#fff3bf;color:#735b00}.status.active{background:#e7f7ee;color:#17633e}.status.warned{background:#fff5db;color:#7c5b00}.status.removed{background:#feeceb;color:#9a251c}.inline-form{display:flex;gap:6px;align-items:center}.inline-form select{border:1px solid #cbd5e1;border-radius:8px;padding:7px;background:white}.create-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.create-grid .wide{grid-column:span 3}.helper{font-size:.8rem;color:var(--muted);margin:4px 0 0}.notice-list{display:grid;gap:8px}.notice{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:10px}.notice p{margin:0;font-size:.88rem}.notice small{color:var(--muted);display:block;margin-top:5px}.empty{padding:26px;text-align:center;color:var(--muted)}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.create-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.create-grid .wide{grid-column:span 2}}@media(max-width:720px){.layout{grid-template-columns:1fr}aside{padding:10px 14px;display:flex;gap:8px;overflow:auto}aside .side-label{display:none}.nav{white-space:nowrap;margin:0}.topbar{padding:12px 16px}.brand p{display:none}main{padding:18px}.welcome{display:block}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:1.45rem}.create-grid{grid-template-columns:1fr}.create-grid .wide{grid-column:auto}.panel{padding:14px}}
 
-  /* ---------- Header ---------- */
-  .header {
-    background: var(--yellow); display: flex; align-items: center; gap: 20px;
-    padding-right: 28px; min-height: 70px;
-  }
-  .brand { display: flex; align-items: stretch; flex: 0 1 auto; }
-  .brand-logo {
-    width: 80px; background: #fff; display: flex; align-items: center; justify-content: center;
-    padding: 6px;
-  }
-  .brand-logo img { width: 100%; height: 100%; object-fit: contain; }
-  .brand-text { padding: 6px 16px; }
-  .brand-text h1 {
-    margin: 0; font-size: 2rem; line-height: 1; letter-spacing: .03em; font-weight: 700;
-    color: #fff; text-shadow: 2px 2px 0 #1b5fa8;
-  }
-  .brand-text p {
-    margin: 2px 0 0; max-width: 270px; font-family: "Alegreya", Georgia, serif;
-    font-weight: 700; font-size: .9rem; line-height: 1.15; color: var(--blue);
-  }
-  .search { flex: 1 1 200px; max-width: 280px; margin: 0 auto; }
-  .search input {
-    width: 100%; height: 34px; padding: 0 16px; font: inherit; font-size: .9rem;
-    border: 1px solid #333; border-radius: 999px; background: #fff;
-  }
-  .tools { display: flex; align-items: center; gap: 22px; margin-left: auto; }
-  .menu-wrap { position: relative; }
-  .icon-btn, .user-btn {
-    background: transparent; border: 0; cursor: pointer; font: inherit; color: var(--ink);
-  }
-  .icon-btn { position: relative; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; }
-  .icon-btn svg { width: 26px; height: 26px; }
-  .badge {
-    position: absolute; top: 0; right: 0; min-width: 18px; height: 18px; padding: 0 4px;
-    border-radius: 9px; background: #d93025; color: #fff; font-size: .7rem; font-weight: 600;
-    display: grid; place-items: center;
-  }
-  .user-btn { display: flex; align-items: center; gap: 10px; text-align: left; }
-  .avatar { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
-  .avatar svg { width: 24px; height: 24px; }
-  .user-btn b { display: block; font-family: "Alegreya", Georgia, serif; font-size: .95rem; line-height: 1.1; }
-  .user-btn small { font-family: "Alegreya", Georgia, serif; font-weight: 500; font-size: .9rem; }
-  .user-btn .caret { width: 14px; height: 14px; }
+/* COREBOUND visual refresh */
+:root{--page:#f5f8fc;--line:#e3eaf1;--ink:#172b3b;--muted:#68798b;--blue:#12618f}
+html{scroll-behavior:smooth}
+body{background:var(--page);color:var(--ink);font-family:Inter,Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.topbar{min-height:78px;padding:14px clamp(16px,3vw,38px);background:linear-gradient(110deg,#f8df62,#f4d64a);box-shadow:0 2px 12px #102a4310}
+.brand h1{letter-spacing:-.03em}.brand p{font-size:.8rem}
+.layout{grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 78px)}
+aside{padding:26px 16px;background:linear-gradient(180deg,#102a43,#153b59)}
+.nav{padding:12px 14px;margin:5px 0;border:1px solid transparent;transition:background .18s,border-color .18s}
+.nav.active{background:#244a66;border-color:#42627b;box-shadow:inset 3px 0 var(--yellow)}
+.nav:hover{background:#1d405c}
+main{padding:clamp(20px,3vw,38px);max-width:1700px;width:100%;margin:0 auto}
+.welcome{align-items:center;margin-bottom:24px}
+.welcome h2{font-size:clamp(1.55rem,2.5vw,2rem);letter-spacing:-.04em;color:#102a43}
+.welcome p{font-size:.94rem}
+.stats{gap:14px;margin-bottom:22px}
+.stat,.panel{border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 18px #18344b08}
+.stat{padding:19px 20px;transition:transform .18s,box-shadow .18s}
+.stat:hover{transform:translateY(-2px);box-shadow:0 9px 22px #18344b12}
+.stat span{font-weight:600}.stat strong{font-size:1.85rem;letter-spacing:-.04em;color:#102a43}
+.panel{padding:clamp(15px,2vw,22px);margin-bottom:22px}
+.panel-head{margin-bottom:18px}.panel h3{letter-spacing:-.02em}
+.filters{gap:10px;align-items:center}
+.field input,.field select,.field textarea,.filters input,.filters select{min-height:42px;border:1px solid #d5dee8;border-radius:10px;padding:10px 12px;outline:none;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field select:focus,.field textarea:focus,.filters input:focus,.filters select:focus{border-color:#3984b2;box-shadow:0 0 0 3px #3984b21c}
+.btn{min-height:40px;border-radius:10px;padding:9px 15px;box-shadow:0 2px 5px #0b5a8a18;transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(.94);transform:translateY(-1px)}
+.btn.secondary,.btn.danger{box-shadow:none}
+.flash{border:1px solid transparent;padding:12px 15px;border-radius:11px}
+.flash.error{border-color:#f3c7c3}.flash.success{border-color:#bce5ce}
+.table-wrap{border:1px solid var(--line);border-radius:12px}
+table{font-size:.88rem}
+th{padding:13px 12px;background:#f5f8fb;color:#586b7e}
+td{padding:13px 12px;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f9fbfd}
+.notice{padding:13px 14px;border-radius:12px;background:#fbfdff}
+.notice-list{gap:9px}
+.role,.status{padding:5px 10px;font-weight:600}
+.field{gap:7px}.field label{color:#40566b}
+.helper{line-height:1.5}
+.empty{padding:34px 20px!important}
+@media(max-width:1000px){.layout{grid-template-columns:215px minmax(0,1fr)}}
+@media(max-width:720px){.layout{display:block}aside{padding:10px 14px}.nav{padding:10px 12px}.topbar{min-height:0}.welcome{align-items:flex-start}.stats{gap:9px}.stat{padding:14px}main{padding:16px}.panel{padding:14px}}
+@media(max-width:460px){.topbar{align-items:flex-start}.top-actions{flex-wrap:wrap;justify-content:flex-start}.welcome{display:block}.welcome>.btn{margin-top:10px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat strong{font-size:1.5rem}.filters>*{width:100%!important}.create-grid{gap:11px}}
 
-  .dropdown {
-    position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; min-width: 240px;
-    background: #fff; border: 1px solid var(--line); border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .18); padding: 8px; font-size: .9rem;
-  }
-  .dropdown h2 { margin: 4px 8px 6px; font-size: .85rem; color: var(--muted); font-weight: 600; }
-  .dropdown .note { padding: 8px; border-radius: 8px; }
-  .dropdown .note.unread { background: #eef7ff; }
-  .dropdown .note small { display: block; color: var(--muted); }
-  .dropdown .empty { padding: 8px; color: var(--muted); }
-  .dropdown a { display: block; padding: 8px; border-radius: 8px; }
-  .dropdown a:hover { background: var(--sky); }
-
-  /* ---------- Navigation ---------- */
-  .nav { background: var(--sky); display: flex; align-items: stretch; border-bottom: 1px solid #cfe9ef; }
-  .nav a {
-    display: flex; align-items: center; gap: 8px; padding: 0 26px; min-height: 52px; font-weight: 500;
-    font-size: .95rem;
-  }
-  .nav a svg { width: 22px; height: 22px; }
-  .nav a:hover { background: #d6f3fb; }
-  .nav a.active { background: var(--active); color: #fff; font-weight: 600; }
-  .nav .spacer { flex: 1; }
-  .nav .logout { border-left: 1px solid #333; padding: 0 40px 0 22px; }
-
-  /* ---------- Hero ---------- */
-  .hero {
-    position: relative; color: #fff; padding: 36px 24px 44px;
-    background:
-      linear-gradient(rgba(8, 46, 112, .52), rgba(8, 46, 112, .38)),
-      url("{{ url_for('static', filename='LNU.png') }}") center / cover no-repeat,
-      #1b4c8f;
-  }
-  .wrap { max-width: 1020px; margin: 0 auto; }
-  .hero h2 {
-    margin: 0; font-family: "Alegreya", Georgia, serif; font-size: 2.3rem; line-height: 1.1;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, .4);
-  }
-  .hero .lead { margin: 4px 0 0; font-size: .95rem; text-shadow: 1px 1px 3px rgba(0, 0, 0, .5); }
-
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 44px; }
-  .card {
-    background: #fff; color: var(--ink); border-radius: 28px; padding: 20px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, .22);
-  }
-  .stat { min-height: 124px; }
-  .stat-head { display: flex; align-items: center; gap: 12px; color: var(--blue); font-weight: 600; font-size: .9rem; }
-  .stat-head svg { width: 30px; height: 30px; flex: none; color: var(--ink); }
-  .stat-num { text-align: center; font-size: 2.6rem; font-weight: 600; color: var(--gold); margin-top: 6px; }
-
-  .lower { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 22px; margin-top: 28px; }
-  .lower > .card { min-width: 0; }
-  .card h3 { margin: 0 0 12px; font-size: .9rem; font-weight: 600; color: var(--blue); }
-
-  /* Donut */
-  .overview { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-  .donut {
-    position: relative; width: 150px; height: 150px; border-radius: 50%; flex: none;
-    border: 2px solid #111;
-  }
-  .donut::after {
-    content: ""; position: absolute; inset: 28px; border-radius: 50%; background: #fff; border: 1.5px solid #111;
-  }
-  .donut-center {
-    position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; text-align: center;
-    font-size: .72rem; line-height: 1.2;
-  }
-  .donut-center b { font-size: 1.6rem; font-weight: 600; color: var(--gold); }
-  .legend { flex: 1 1 180px; display: grid; gap: 12px; font-size: .82rem; }
-  .legend div { display: grid; grid-template-columns: 1fr 28px 40px; align-items: center; }
-  .legend span:first-child { display: flex; align-items: center; gap: 8px; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-  .legend b { text-align: right; }
-  .legend em { text-align: right; font-style: normal; color: var(--muted); }
-
-  /* Recent reports */
-  .recent-head { display: flex; justify-content: space-between; align-items: baseline; }
-  .recent-head a { color: var(--blue); font-weight: 600; font-size: .85rem; }
-  .recent-head a:hover { text-decoration: underline; }
-  .table-scroll { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: .82rem; }
-  th { text-align: left; font-weight: 600; padding: 4px 8px 8px 0; white-space: nowrap; }
-  td { padding: 8px 8px 8px 0; border-top: 1px solid #eef0f4; vertical-align: top; }
-  .tag { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: .75rem; font-weight: 600; white-space: nowrap; color: #fff; }
-  .tag.pending { background: var(--c-pending); }
-  .tag.progress { background: var(--c-progress); }
-  .tag.resolved { background: var(--c-resolved); }
-  .tag.closed { background: var(--c-closed); }
-  .none { color: var(--muted); padding: 22px 0; text-align: center; font-size: .9rem; }
-
-  /* ---------- Footer band ---------- */
-  .band { background: var(--sky); padding: 0 24px; }
-  .band .wrap { display: flex; align-items: center; gap: 70px; padding: 0; }
-  .band img { width: 130px; height: 96px; object-fit: cover; flex: none; }
-  .band h4 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 600; color: var(--blue); }
-  .band p { margin: 0; font-family: "Kaushan Script", cursive; font-size: .85rem; line-height: 1.4; max-width: 300px; }
-  .grass { height: 14px; background: var(--green); }
-
-  /* ---------- Loading skeleton (shown for 1 to 3 seconds after login) ---------- */
-  .skel { display: none; }
-  body.loading .skel { display: block; }
-  body.loading .real { display: none; }
-  .real { animation: reveal .35s ease-out; }
-  @keyframes reveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-  .sk {
-    background: linear-gradient(90deg, #e4e8ee 25%, #f3f5f9 50%, #e4e8ee 75%);
-    background-size: 200% 100%; animation: shimmer 1.3s linear infinite; border-radius: 8px;
-  }
-  .sk.on-dark {
-    background: linear-gradient(90deg, rgba(255,255,255,.16) 25%, rgba(255,255,255,.34) 50%, rgba(255,255,255,.16) 75%);
-    background-size: 200% 100%;
-  }
-  @keyframes shimmer { to { background-position: -200% 0; } }
-  .sk-line { height: 14px; }
-  .sk-title { height: 34px; width: min(300px, 70%); }
-  .sk-sub { height: 14px; width: min(340px, 85%); margin-top: 12px; }
-  .sk-icon { width: 30px; height: 30px; border-radius: 50%; flex: none; }
-  .sk-num { height: 40px; width: 56px; margin: 14px auto 0; }
-  .sk-donut { width: 150px; height: 150px; border-radius: 50%; flex: none; }
-  .sk-row { display: grid; grid-template-columns: 1.4fr 1.6fr 1.6fr 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid #eef0f4; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  @media (prefers-reduced-motion: reduce) {
-    .sk { animation: none; }
-    .real { animation: none; }
-  }
-
-  /* ---------- Small screens ---------- */
-  @media (max-width: 900px) {
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .lower { grid-template-columns: minmax(0, 1fr); }
-    .header { flex-wrap: wrap; padding: 0 16px 10px 0; }
-    .search { order: 3; flex-basis: 100%; max-width: none; margin: 0 0 0 16px; }
-    .nav { flex-wrap: wrap; }
-    .nav a { padding: 0 16px; }
-    .nav .spacer { display: none; }
-    .nav .logout { border-left: 0; margin-left: auto; padding: 0 20px; }
-    .band .wrap { gap: 24px; }
-  }
-  @media (max-width: 520px) {
-    .stats { grid-template-columns: 1fr; }
-    .user-btn span.who { display: none; }
-    .brand-text p { display: none; }
-    .band img { display: none; }
-    .hero h2 { font-size: 1.8rem; }
-  }
 </style>
 </head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="mark">CB</div><div><h1>COREBOUND Admin</h1><p>LNU Campus Facility Reporting System</p></div></div>
+  <div class="top-actions"><span class="pill">🛡 Super Admin</span><span class="pill">{{ session.get('full_name','Super Admin') }}</span><a class="logout" href="{{ url_for('logout') }}">Log out ↗</a></div>
+</header>
+<div class="layout">
+<aside>
+  <div class="side-label">Administration</div>
+  <a class="nav active" href="{{ url_for('admin_dashboard') }}"><span class="dot"></span> Dashboard & Users</a>
+  <a class="nav" href="{{ url_for('admin_reports') }}"><span>⚑</span> Account Reports <b style="margin-left:auto">{{ pending_reports }}</b></a>
+  <a class="nav" href="{{ url_for('admin_withdrawal_requests') }}"><span>↘</span> Withdrawal Requests</a>
+  <div class="side-label">Quick info</div>
+  <div style="padding:12px;color:#c6d7e5;font-size:.84rem;line-height:1.6">Review account activity, manage user access, create regular accounts, and monitor reports.</div>
+</aside>
+<main>
+  <div class="welcome"><div><div class="eyebrow">Control center</div><h2>Super Admin Dashboard</h2><p>Manage accounts across all user types from one protected page.</p></div><a class="btn" href="#create-account">＋ Create account</a></div>
+  {% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
 
-<body class="{{ 'loading' if show_skeleton }}">
-  <noscript><style>body.loading .skel { display: none; } body.loading .real { display: block; }</style></noscript>
-  <!-- ===== Header ===== -->
-  <header class="header">
-    <div class="brand">
-      <div class="brand-logo"><img src="{{ url_for('static', filename='LOGO.png') }}" alt="COREBOUND logo"></div>
-      <div class="brand-text">
-        <h1>COREBOUND</h1>
-        <p>Facility and Equipment damaged Reporting System</p>
-      </div>
-    </div>
+  <section class="stats">
+    <div class="stat"><span>Total accounts</span><strong>{{ total_users }}</strong></div>
+    <div class="stat"><span>Type 1 reporters</span><strong>{{ counts.get('reporter',0) }}</strong></div>
+    <div class="stat"><span>Type 2 accounts</span><strong>{{ counts.get('team_leader',0) + counts.get('team_member',0) }}</strong></div>
+    <div class="stat"><span>Pending account reports</span><strong>{{ pending_reports }}</strong></div>
+  </section>
+  <section class="stats" aria-label="Report analytics">
+    <div class="stat"><span>Total facility reports</span><strong>{{ report_stats.values()|sum }}</strong></div>
+    <div class="stat"><span>Overdue reports</span><strong>{{ overdue_count }}</strong></div>
+    <div class="stat"><span>In progress</span><strong>{{ report_stats.get('in_progress',0) + report_stats.get('confirmed',0) }}</strong></div>
+    <div class="stat"><span>Resolved</span><strong>{{ report_stats.get('resolved',0) }}</strong></div>
+  </section>
+  <section class="panel"><div class="panel-head"><div><h3>Report status overview</h3><div class="helper">Current workload across the five Type 2 operational teams.</div></div></div>
+    <div class="notice-list">{% for key,label in [('submitted','Submitted'),('assigned','Assigned'),('verifying','Being checked'),('confirmed','Confirmed'),('in_progress','In progress'),('resolved','Resolved'),('invalid','No damage / closed')] %}
+      <div class="notice"><p>{{ label }}</p><strong>{{ report_stats.get(key,0) }}</strong></div>{% endfor %}</div>
+  </section>
+  <section class="panel"><div class="panel-head"><div><h3>Phase 8 · Campus analytics</h3><div class="helper">Completion rate, monthly workload, and team comparison.</div></div></div>
+    <div class="stats"><div class="stat"><span>Resolution rate</span><strong>{{ completion_rate }}%</strong></div><div class="stat"><span>Teams reporting</span><strong>{{ territory_stats|length }}</strong></div><div class="stat"><span>Months in trend</span><strong>{{ monthly_stats|length }}</strong></div><div class="stat"><span>Recent status changes</span><strong>{{ recent_activity|sum(attribute='n') }}</strong></div></div>
+    <h4>Workload by team</h4><div class="table-wrap"><table><thead><tr><th>Team</th><th>Total</th><th>Resolved</th><th>Overdue</th></tr></thead><tbody>{% for t in territory_stats %}<tr><td>{{ t.name }}</td><td>{{ t.total or 0 }}</td><td>{{ t.resolved or 0 }}</td><td>{{ t.overdue or 0 }}</td></tr>{% else %}<tr><td colspan="4" class="empty">No teams configured.</td></tr>{% endfor %}</tbody></table></div>
+    <h4>Monthly report trend</h4><div class="table-wrap"><table><thead><tr><th>Month</th><th>Submitted</th><th>Resolved</th></tr></thead><tbody>{% for m in monthly_stats %}<tr><td>{{ m.month }}</td><td>{{ m.total }}</td><td>{{ m.resolved or 0 }}</td></tr>{% else %}<tr><td colspan="3" class="empty">No reports in the last six months.</td></tr>{% endfor %}</tbody></table></div>
+  </section>
 
-    <div class="search">
-      <input type="search" id="search" placeholder="Search my reports" aria-label="Search my reports">
-    </div>
-
-    <div class="tools">
-      <div class="menu-wrap">
-        <button class="icon-btn" type="button" id="bellBtn" aria-haspopup="true" aria-expanded="false"
-                aria-label="Notifications{% if unread %}, {{ unread }} unread{% endif %}">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/>
-          </svg>
-          {% if unread %}<span class="badge">{{ unread if unread < 10 else '9+' }}</span>{% endif %}
-        </button>
-        <div class="dropdown" id="bellMenu" hidden>
-          <h2>Notifications</h2>
-          {% for n in notifications %}
-            <div class="note {{ 'unread' if n.unread }}">{{ n.message }}<small>{{ n.date }}</small></div>
+  <section class="panel" id="users">
+    <div class="panel-head"><div><h3>User directory</h3><div class="helper">Search accounts by keyword, role, team, department, status, and registration date. The Super Admin identity is protected.</div></div></div>
+    <form class="filters" method="get" action="{{ url_for('admin_dashboard') }}">
+      <input type="search" name="q" value="{{ q }}" placeholder="Search name, username, email, department">
+      <select name="role"><option value="">All user types</option><option value="reporter" {% if role_filter=='reporter' %}selected{% endif %}>Type 1 — Reporter</option><option value="team_leader" {% if role_filter=='team_leader' %}selected{% endif %}>Type 2 — Team Leader</option><option value="team_member" {% if role_filter=='team_member' %}selected{% endif %}>Type 2 — Team Member</option><option value="admin" {% if role_filter=='admin' %}selected{% endif %}>Type 3 — Super Admin</option></select>
+      <select name="team"><option value="">All teams</option>{% for t in territories %}<option value="{{ t.id }}" {% if territory_filter|string==t.id|string %}selected{% endif %}>{{ t.name }}</option>{% endfor %}</select>
+      <input name="department" value="{{ department_filter }}" placeholder="Department">
+      <select name="status"><option value="">All account statuses</option>{% for s in ['active','warned','removed'] %}<option value="{{ s }}" {% if status_filter==s %}selected{% endif %}>{{ s|title }}</option>{% endfor %}</select>
+      <input type="date" name="joined_from" value="{{ joined_from }}" aria-label="Joined from"><input type="date" name="joined_to" value="{{ joined_to }}" aria-label="Joined to">
+      <button class="btn" type="submit">Search</button><a class="btn secondary" href="{{ url_for('admin_dashboard') }}">Reset</a>
+    </form>
+    <div class="table-wrap" style="margin-top:14px"><table>
+      <thead><tr><th>User</th><th>Type</th><th>Department / Team</th><th>Status</th><th>Joined</th><th>Account action</th></tr></thead>
+      <tbody>
+      {% for u in users %}
+      <tr>
+        <td><div class="user-name">{{ u.full_name }}</div><div class="user-sub">@{{ u.username }} · {{ u.email }}</div></td>
+        <td><span class="role {% if u.role=='admin' %}admin{% endif %}">{{ type_labels[u.role] }}</span></td>
+        <td>{{ u.team or u.department }}{% if u.leader_name %}<div class="user-sub">Leader: {{ u.leader_name }}</div>{% endif %}</td>
+        <td><span class="status {{ u.status }}">{{ u.status|title }}</span>{% if u.warning_count %}<div class="user-sub">{{ u.warning_count }} warning(s)</div>{% endif %}</td>
+        <td>{{ u.created_at }}</td>
+        <td>
+          {% if u.role == 'admin' or u.username|lower == 'corebound0950' %}
+            <span class="muted">Protected</span>
           {% else %}
-            <div class="empty">No notifications yet.</div>
-          {% endfor %}
-        </div>
-      </div>
-
-      <div class="menu-wrap">
-        <button class="user-btn" type="button" id="userBtn" aria-haspopup="true" aria-expanded="false">
-          <span class="avatar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-              <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
-            </svg>
-          </span>
-          <span class="who"><b>{{ user.full_name }}</b><small>{{ user.department }}</small></span>
-          <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-        </button>
-        <div class="dropdown" id="userMenu" hidden>
-          <a href="/logout">Logout</a>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ===== Navigation ===== -->
-  <nav class="nav" aria-label="Main">
-    <a href="/home" class="active" aria-current="page">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3L12 3z"/></svg>
-      Dashboard
-    </a>
-    <a href="/report">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3l5 5v3"/><path d="M14 3v5h5"/><path d="M18 14v7M14.5 17.5h7"/>
-      </svg>
-      Report an issue
-    </a>
-    <a href="/my-reports">My Reports</a>
-    <a href="/feedback">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 8.5c1-1.8 4-1.4 4 .9 0 1.9-4 4.1-4 4.1s-4-2.200-4-4.100c0-2.300 3-2.700 4-.9z"/><path d="M2 16h4l5 2 7-3 3 1.500-9 4.500-6-2H2z"/>
-      </svg>
-      Feedback
-    </a>
-    <span class="spacer"></span>
-    <a href="/logout" class="logout">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5"/><path d="M15 8l4 4-4 4M19 12H9"/>
-      </svg>
-      Logout
-    </a>
-  </nav>
-
-  <!-- ===== Hero with stats ===== -->
-  <section class="hero" id="hero">
-    <p class="sr-only" role="status" id="loadingMsg">{% if show_skeleton %}Loading your dashboard{% endif %}</p>
-
-    <!-- Skeleton: same layout as the real content, shown while loading -->
-    <div class="wrap skel" aria-hidden="true">
-      <div class="sk sk-title on-dark"></div>
-      <div class="sk sk-sub on-dark"></div>
-
-      <div class="stats">
-        {% for i in range(4) %}
-        <div class="card stat">
-          <div class="stat-head"><div class="sk sk-icon"></div><div class="sk sk-line" style="width: 60%"></div></div>
-          <div class="sk sk-num"></div>
-        </div>
-        {% endfor %}
-      </div>
-
-      <div class="lower">
-        <div class="card">
-          <div class="sk sk-line" style="width: 45%; margin-bottom: 18px"></div>
-          <div class="overview">
-            <div class="sk sk-donut"></div>
-            <div class="legend">
-              {% for i in range(4) %}<div class="sk sk-line" style="width: 100%"></div>{% endfor %}
-            </div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="sk sk-line" style="width: 35%; margin-bottom: 18px"></div>
-          {% for i in range(5) %}
-          <div class="sk-row"><div class="sk sk-line"></div><div class="sk sk-line"></div><div class="sk sk-line"></div><div class="sk sk-line"></div></div>
-          {% endfor %}
-        </div>
-      </div>
-    </div>
-
-    <div class="wrap real">
-      <h2>Welcome, {{ user.full_name.split()[0] }}!</h2>
-      <p class="lead">here's what happening with your facility reports.</p>
-
-      <div class="stats">
-        <div class="card stat">
-          <div class="stat-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 15h7M9 18h5"/></svg>
-            Total Reports
-          </div>
-          <div class="stat-num">{{ total }}</div>
-        </div>
-        <div class="card stat">
-          <div class="stat-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M10 3h4"/></svg>
-            Pending Reports
-          </div>
-          <div class="stat-num">{{ counts.pending }}</div>
-        </div>
-        <div class="card stat">
-          <div class="stat-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100"/></svg>
-            In Progress
-          </div>
-          <div class="stat-num">{{ counts.progress }}</div>
-        </div>
-        <div class="card stat">
-          <div class="stat-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#1f9d55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.500 12.500l3 3 6-7"/></svg>
-            Resolved Reports
-          </div>
-          <div class="stat-num">{{ counts.resolved }}</div>
-        </div>
-      </div>
-
-      <div class="lower">
-        <div class="card">
-          <h3>Report Status Overview</h3>
-          <div class="overview">
-            <div class="donut" style="background: {{ donut }}" role="img"
-                 aria-label="{{ total }} reports: {{ counts.pending }} pending, {{ counts.progress }} in progress, {{ counts.resolved }} resolved, {{ counts.closed }} rejected or closed">
-              <div class="donut-center"><b>{{ total }}</b>Total Reports</div>
-            </div>
-            <div class="legend">
-              <div><span><i class="dot" style="background: var(--c-pending)"></i>Pending</span><b>{{ counts.pending }}</b><em>{{ percent.pending }}%</em></div>
-              <div><span><i class="dot" style="background: var(--c-progress)"></i>In Progress</span><b>{{ counts.progress }}</b><em>{{ percent.progress }}%</em></div>
-              <div><span><i class="dot" style="background: var(--c-resolved)"></i>Resolved</span><b>{{ counts.resolved }}</b><em>{{ percent.resolved }}%</em></div>
-              <div><span><i class="dot" style="background: var(--c-closed)"></i>Rejected / Closed</span><b>{{ counts.closed }}</b><em>{{ percent.closed }}%</em></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="recent-head">
-            <h3>Recent Reports</h3>
-            <a href="/my-reports">View all &rarr;</a>
-          </div>
-          {% if recent %}
-          <div class="table-scroll">
-            <table id="recentTable">
-              <thead><tr><th>#</th><th>Issue</th><th>Location</th><th>Status</th><th>Updated</th></tr></thead>
-              <tbody>
-                {% for r in recent %}
-                <tr>
-                  <td>{{ r.ticket_no }}</td>
-                  <td>{{ r.issue }}</td>
-                  <td>{{ r.location }}</td>
-                  <td><span class="tag {{ r.group }}">{{ r.status }}</span></td>
-                  <td>{{ r.updated }}</td>
-                </tr>
-                {% endfor %}
-              </tbody>
-            </table>
-          </div>
-          <p class="none" id="noMatch" hidden>No reports match your search.</p>
-          {% else %}
-          <p class="none">You haven't sent any reports yet.</p>
+            <form class="inline-form" method="post" action="{{ url_for('admin_update_user_status', user_id=u.id) }}">
+              <select name="status" aria-label="Account status">
+                <option value="active" {% if u.status=='active' %}selected{% endif %}>Active</option>
+                <option value="warned" {% if u.status=='warned' %}selected{% endif %}>Warned</option>
+                <option value="removed" {% if u.status=='removed' %}selected{% endif %}>Suspend</option>
+              </select><button class="btn small secondary" type="submit">Save</button>
+            </form>
           {% endif %}
-        </div>
+        </td>
+      </tr>
+      {% else %}<tr><td colspan="6" class="empty">No matching accounts found.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+    <p class="helper">Showing up to 500 matching accounts.</p>
+  </section>
+  <section class="panel" id="create-account">
+    <div class="panel-head"><div><h3>Create a regular account</h3><div class="helper">Super Admin accounts cannot be created from this form.</div></div></div>
+    <form method="post" action="{{ url_for('admin_create_account') }}" id="createForm">
+      <div class="create-grid">
+        <div class="field"><label for="role">Account type</label><select id="role" name="role" required><option value="reporter">Type 1 — Reporter</option><option value="team_member">Type 2 — Team Member</option></select></div>
+        <div class="field"><label for="full_name">Full name</label><input id="full_name" name="full_name" required maxlength="120"></div>
+        <div class="field"><label for="username">Username</label><input id="username" name="username" required minlength="4" maxlength="20" pattern="[A-Za-z0-9_.]+" autocomplete="off"></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required maxlength="254"></div>
+        <div class="field"><label for="department">Department</label><input id="department" name="department" required maxlength="120"></div>
+        <div class="field"><label for="password">Temporary password</label><input id="password" name="password" type="password" required minlength="12" autocomplete="new-password"><p class="helper">Use at least 12 characters with uppercase, lowercase, a number, and a special character.</p></div>
+        <div class="field" id="leaderWrap"><label for="leader_id">Team leader (member)</label><select id="leader_id" name="leader_id"><option value="">Choose a leader</option>{% for l in leaders %}<option value="{{ l.id }}">{{ l.full_name }} — {{ l.username }}</option>{% endfor %}</select></div>
+        <div class="field wide"><button class="btn" type="submit">Create account</button></div>
       </div>
+    </form>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><h3>Notifications</h3><div class="helper">{{ unread_notifications }} unread notification(s)</div></div><a class="btn secondary small" href="{{ url_for('admin_reports') }}">Review account reports</a></div>
+    <div class="notice-list">
+      {% for n in notifications %}
+      <div class="notice"><div><p>{{ n.message }}</p><small>{{ n.created_at }}</small></div>{% if n.id %}<form method="post" action="{{ url_for('admin_mark_notification_read', notification_id=n.id) }}"><button class="btn secondary small" type="submit">Mark read</button></form>{% endif %}</div>
+      {% else %}<div class="empty">No notifications yet.</div>{% endfor %}
     </div>
   </section>
-
-  <!-- ===== Footer band ===== -->
-  <section class="band">
-    <div class="wrap">
-      <img src="{{ url_for('static', filename='LNU.png') }}" alt="">
-      <div>
-        <h4>A safer LNU, Together</h4>
-        <p>Report damaged or unsafe facilities so we can keep our campus safe, clean, and ready for everyone</p>
-      </div>
-    </div>
-  </section>
-  <div class="grass"></div>
-
+</main>
+</div>
 <script>
-(function () {
-  "use strict";
-
-  // Loading skeleton: shown for a random 1 to 3 seconds right after login
-  if (document.body.classList.contains("loading")) {
-    var delay = 1000 + Math.random() * 2000;
-    setTimeout(function () {
-      document.body.classList.remove("loading");
-      document.getElementById("loadingMsg").textContent = "";
-    }, delay);
-  }
-
-  // Dropdowns (notifications and user menu)
-  var pairs = [["bellBtn", "bellMenu"], ["userBtn", "userMenu"]];
-
-  function closeAll() {
-    pairs.forEach(function (p) {
-      document.getElementById(p[1]).hidden = true;
-      document.getElementById(p[0]).setAttribute("aria-expanded", "false");
-    });
-  }
-  pairs.forEach(function (p) {
-    var btn = document.getElementById(p[0]), menu = document.getElementById(p[1]);
-    btn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      var wasOpen = !menu.hidden;
-      closeAll();
-      menu.hidden = wasOpen;
-      btn.setAttribute("aria-expanded", wasOpen ? "false" : "true");
-    });
-  });
-  document.addEventListener("click", closeAll);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
-
-  // Search filters the rows in Recent Reports
-  var search = document.getElementById("search");
-  var table = document.getElementById("recentTable");
-  if (table) {
-    var rows = Array.prototype.slice.call(table.tBodies[0].rows);
-    var none = document.getElementById("noMatch");
-    search.addEventListener("input", function () {
-      var q = search.value.trim().toLowerCase(), shown = 0;
-      rows.forEach(function (row) {
-        var match = row.textContent.toLowerCase().indexOf(q) !== -1;
-        row.hidden = !match;
-        if (match) shown++;
-      });
-      none.hidden = shown !== 0;
-    });
-  }
-})();
+const role=document.getElementById('role'),leaderWrap=document.getElementById('leaderWrap');
+function roleFields(){leaderWrap.hidden=role.value!=='team_member';document.getElementById('leader_id').required=role.value==='team_member';}
+role.addEventListener('change',roleFields);roleFields();
 </script>
-
-<style>.account-report-shortcut{position:fixed;right:18px;bottom:18px;z-index:9999;background:#102a43;color:#fff;border:2px solid #f9dc4e;border-radius:999px;padding:11px 16px;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 5px 18px #102a4333;text-decoration:none}.account-report-shortcut:hover{background:#0b5a8a}@media(max-width:480px){.account-report-shortcut{right:10px;bottom:10px;padding:10px 12px}}</style>
-<a class="account-report-shortcut" href="{{ url_for('report_account') }}" aria-label="Report another user account">⚑ Report an account</a>
 <script>(function(){
   if (!window.__coreboundFetchCsrf) {
     window.__coreboundFetchCsrf = true;
@@ -513,5 +189,4 @@
     };
   }
 })();</script>
-</body>
-</html>
+</body></html>
